@@ -1,44 +1,42 @@
-import { company, nav, socials } from '../content'
+import { company, nav, published, socials } from '../data/site'
+import Logo from './Logo'
 
 export default function Footer() {
   return (
-    <footer className="border-t border-ink/10">
-      <div className="mx-auto max-w-6xl px-6 py-12 md:px-10">
-        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+    <footer className="bg-tide text-mist">
+      <div className="mx-auto max-w-7xl border-t border-mist/10 px-5 py-12 md:px-10">
+        <div className="flex flex-col gap-10 md:flex-row md:justify-between">
           <div>
-            <p className="font-serif text-xl font-semibold">{company.name}</p>
-            <p className="mt-2 max-w-xs text-sm text-ink/60">{company.tagline}</p>
-            <p className="mt-4 text-sm text-ink/60">{company.location}</p>
+            <Logo />
+            <p className="mt-4 max-w-xs text-mist/65">{company.location}</p>
           </div>
 
           <div className="flex gap-16">
-            <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-ink/40">
-                Navigate
-              </p>
-              <ul className="mt-3 flex flex-col gap-2">
+            <nav aria-label="Footer">
+              <h2 className="text-sm text-mist/55">Site</h2>
+              <ul className="mt-3 space-y-2">
                 {nav.map((item) => (
                   <li key={item.href}>
-                    <a href={item.href} className="text-sm text-ink/70 hover:text-ink">
+                    <a href={item.href} className="text-mist/80 hover:text-mist">
                       {item.label}
                     </a>
                   </li>
                 ))}
+                <li>
+                  <a href="/lost-in-the-maze/privacy/" className="text-mist/80 hover:text-mist">
+                    Lost in the Maze privacy
+                  </a>
+                </li>
               </ul>
-            </div>
-
+            </nav>
             <div>
-              <p className="text-xs font-medium uppercase tracking-widest text-ink/40">Connect</p>
-              <ul className="mt-3 flex flex-col gap-2">
-                {socials.map((s) => (
+              <h2 className="text-sm text-mist/55">Follow</h2>
+              <ul className="mt-3 space-y-2">
+                {published(socials).map((s) => (
                   <li key={s.label}>
-                    <a
-                      href={s.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm text-ink/70 hover:text-ink"
-                    >
+                    <a href={s.href} target="_blank" rel="noreferrer" className="text-mist/80 hover:text-mist">
                       {s.label}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>
                 ))}
@@ -47,11 +45,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-ink/10 pt-6 text-xs text-ink/50 md:flex-row md:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-mist/10 pt-6 text-sm text-mist/55 md:flex-row md:justify-between">
           <p>
-            © {new Date().getFullYear()} {company.name}. All rights reserved.
+            © {new Date().getFullYear()} {company.legalName}
           </p>
-          <p>{company.email}</p>
+          <a href={`mailto:${company.email}`} className="hover:text-mist">
+            {company.email}
+          </a>
         </div>
       </div>
     </footer>

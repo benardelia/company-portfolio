@@ -1,16 +1,29 @@
-# React + Vite
+# akiliunde.com
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The Akiliunde studio site: React 19, Vite 8, Tailwind CSS 4. Deployed on Netlify.
 
-Currently, two official plugins are available:
+```sh
+npm install
+npm run dev     # local server
+npm run lint    # oxlint
+npm run build   # production build in dist/
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Editing content
 
-## React Compiler
+All copy lives in `src/data/`. Components only render it.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| File | What it holds |
+| --- | --- |
+| `site.js` | Company name, email, phone, nav and social links |
+| `projects.js` | Case studies: summary, problem, solution, impact, how it works, stack, metrics |
+| `services.js` | Services, the filter groups, and typical deliverables |
+| `proof.js` | Testimonials and headline numbers |
 
-## Expanding the Oxlint configuration
+Every project, social link, testimonial and stat has a `status`. Only `'published'` items appear on the site; `'draft'` items are kept in the file but hidden. Metrics also need `verified: true` before they show.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Case studies open in a drawer and can be linked directly at `https://akiliunde.com/#work/<slug>`.
+
+## Static pages
+
+`public/lost-in-the-maze/` holds the game's support and privacy pages. `public/ads.txt` and `public/app-ads.txt` are for AdSense/AdMob.
