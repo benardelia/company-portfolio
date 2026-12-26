@@ -1,41 +1,67 @@
-import { hero } from '../content'
+import { lazy, Suspense, useCallback, useState } from 'react'
+import { useReducedMotion } from '../hooks/motion'
+
+const HeroShader = lazy(() => import('./HeroShader'))
+
+const lines = ['Software built', 'in Dar es Salaam,', 'used across', 'East Africa.']
 
 export default function Hero() {
+  const reduced = useReducedMotion()
+  const [ready, setReady] = useState(false)
+  const onReady = useCallback(() => setReady(true), [])
+
   return (
-    <section id="top" className="mx-auto max-w-6xl px-6 pt-16 pb-20 md:px-10 md:pt-24 md:pb-28">
-      <div className="grid items-center gap-12 md:grid-cols-2">
-        <div>
-          <p className="mb-5 text-sm font-medium uppercase tracking-widest text-accent">
-            {hero.eyebrow}
+    <section
+      id="top"
+      className="relative isolate -mt-px overflow-hidden bg-tide text-mist"
+      aria-labelledby="hero-title"
+    >
+      {/* Static fallback when WebGL is missing; the canvas covers it once drawn. */}
+      <div
+        className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,#1b4a4d_0%,#0f2e35_60%)]"
+        aria-hidden="true"
+      />
+      <div className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${ready ? 'opacity-100' : 'opacity-0'}`}>
+        <Suspense fallback={null}>
+          <HeroShader animate={!reduced} onReady={onReady} />
+        </Suspense>
+      </div>
+      {/* Wash behind the text so contour lines never cut through it. */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(15_46_53/0.85)_0%,rgb(15_46_53/0.35)_45%,transparent_75%),linear-gradient(to_right,rgb(15_46_53/0.55),transparent_60%)]"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto flex min-h-[min(calc(100svh-4.5rem),60rem)] max-w-7xl flex-col justify-end px-5 pt-24 pb-14 md:px-10 md:pb-20">
+        <h1
+          id="hero-title"
+          className="display max-w-[14ch] text-[clamp(3rem,9vw,8.5rem)] font-semibold"
+        >
+          {lines.map((line, i) => (
+            <span key={line} className="rise-line">
+              <span style={{ animationDelay: `${120 + i * 90}ms` }}>{line}</span>
+            </span>
+          ))}
+        </h1>
+
+        <div className="fade-in mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between" style={{ animationDelay: '650ms' }}>
+          <p className="max-w-xl text-lg leading-relaxed text-mist/80 md:text-xl">
+            Akiliunde is a small team of engineers and designers. We design, build and run web platforms, mobile apps,
+            AI tools and WhatsApp bots, and we stay on after launch.
           </p>
-          <h1 className="font-serif text-4xl leading-[1.08] font-medium tracking-tight md:text-6xl">
-            {hero.title}
-          </h1>
-          <p className="mt-6 max-w-lg text-lg text-ink/70">{hero.subtitle}</p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <a
-              href={hero.primaryCta.href}
-              className="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-opacity hover:opacity-80"
+              href="#contact"
+              className="rounded-full bg-turmeric px-6 py-3.5 font-medium text-ink transition-colors hover:bg-mist"
             >
-              {hero.primaryCta.label}
+              Start a project
             </a>
             <a
-              href={hero.secondaryCta.href}
-              className="text-sm font-medium text-ink underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
+              href="#work"
+              className="rounded-full border border-mist/30 px-6 py-3.5 font-medium text-mist transition-colors hover:border-mist"
             >
-              {hero.secondaryCta.label}
+              See our work
             </a>
-          </div>
-        </div>
-
-        <div className="relative">
-          <div className="aspect-4/3 overflow-hidden rounded-2xl bg-ink/5">
-            <img
-              src={hero.image}
-              alt="Bravix team at work"
-              className="h-full w-full object-cover"
-            />
           </div>
         </div>
       </div>

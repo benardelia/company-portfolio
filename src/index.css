@@ -1,24 +1,169 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
-  --color-ink: #0b0c10;
-  --color-paper: #faf9f6;
-  --color-accent: #ff5a3c;
+  --font-sans: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-tide: #0f2e35;      /* deep ocean teal: hero, dark sections */
+  --color-tide-2: #17404a;    /* raised surface on tide */
+  --color-mist: #eef2f0;      /* light page background */
+  --color-ink: #13211f;       /* body text */
+  --color-turmeric: #f2b33d;  /* the one accent */
+  --color-mangrove: #2f6b5a;  /* secondary, links on light */
+  --color-seafoam: #7fc8b4;   /* secondary on dark */
+  --color-line: #c9d4d0;      /* hairlines on light */
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 body {
   font-family: var(--font-sans);
-  background-color: var(--color-paper);
+  font-optical-sizing: auto;
+  background-color: var(--color-mist);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-turmeric);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.on-light :focus-visible,
+.on-light:focus-visible {
+  outline-color: var(--color-mangrove);
+}
+
+::selection {
+  background: var(--color-turmeric);
   color: var(--color-ink);
 }
 
-.font-serif {
-  font-family: var(--font-serif);
+/* Display type: large, tight, optical size pushed up. */
+.display {
+  font-variation-settings: 'opsz' 96, 'wdth' 85;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+/* Hero headline: one orchestrated entrance, line by line. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.rise-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.rise-line > span {
+  display: block;
+  animation: rise 1s var(--ease-out-quint) both;
+}
+
+.fade-in {
+  animation: fade 1.2s ease-out both;
+}
+
+/* Scroll reveal for work rows. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-out-quint),
+    transform 0.7s var(--ease-out-quint);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Case study dialog. */
+dialog.case-study {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100vw, 52rem);
+  max-width: 100vw;
+  padding: 0;
+  border: 0;
+  background: var(--color-mist);
+  color: var(--color-ink);
+  translate: 100% 0;
+  transition:
+    translate 0.5s var(--ease-out-quint),
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+
+dialog.case-study[open] {
+  translate: 0 0;
+}
+
+@starting-style {
+  dialog.case-study[open] {
+    translate: 100% 0;
+  }
+}
+
+dialog.case-study::backdrop {
+  background: rgb(15 46 53 / 0);
+  transition:
+    background 0.5s,
+    overlay 0.5s allow-discrete,
+    display 0.5s allow-discrete;
+}
+
+dialog.case-study[open]::backdrop {
+  background: rgb(15 46 53 / 0.6);
+}
+
+@starting-style {
+  dialog.case-study[open]::backdrop {
+    background: rgb(15 46 53 / 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise-line > span,
+  .fade-in {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  dialog.case-study,
+  dialog.case-study::backdrop {
+    transition: none;
+  }
 }
